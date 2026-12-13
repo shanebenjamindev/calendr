@@ -1,0 +1,27 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "calendr",
+  "account_id": "c0cc9b55ee92823b9c517d39cb3fc01b",
+  "main": "./worker/index.ts",
+  "compatibility_date": "2026-11-20",
+  "assets": {
+    "not_found_handling": "single-page-application",
+    "run_worker_first": ["/api/*"]
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "calendr-db",
+      "database_id": "2664edd1-2a20-4d68-b914-55505dc031ff",
+      "migrations_dir": "migrations"
+    }
+  ],
+  "vars": {
+    // Khoá công khai VAPID cho Web Push. Khoá bí mật nằm trong secret VAPID_PRIVATE_JWK.
+    "VAPID_PUBLIC_KEY": "BP3enLjhrP8KuXqbOaKO0e2lNMP-BillQwdkvcAQOSF6J22hkxyhBth1f0bWA5Qc78x8j_VZmmDx8wlLLA9MUko",
+    "VAPID_SUBJECT": "https://calendr.detailersmovement.workers.dev"
+  },
+  // Gửi nhắc lịch hẹn mỗi phút
+  "triggers": { "crons": ["* * * * *"] },
+  "observability": { "enabled": true }
+}
